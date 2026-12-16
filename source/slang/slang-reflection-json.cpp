@@ -1433,7 +1433,7 @@ static void emitReflectionEntryPointJSON(
         emitReflectionParamJSON(writer, resultVarLayout, reflectionTracker);
     }
 
-    if (entryPoint->getStage() == SLANG_STAGE_COMPUTE)
+    if (isThreadGroupStage(Stage(entryPoint->getStage())))
     {
         SlangUInt threadGroupSize[3];
         entryPoint->getComputeThreadGroupSize(3, threadGroupSize);
