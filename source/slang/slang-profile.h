@@ -59,6 +59,11 @@ enum class Stage : SlangStageIntegral
 
 bool isRaytracingStage(Stage inStage);
 
+// Whether entry points of this stage run in thread groups whose size is
+// declared by `[numthreads]`. A thread-launch node is the one exception within
+// these stages: it may not declare `[numthreads]`, and runs one thread per group.
+bool isThreadGroupStage(Stage inStage);
+
 const char* getStageName(Stage stage);
 
 void printDiagnosticArg(StringBuilder& sb, Stage val);

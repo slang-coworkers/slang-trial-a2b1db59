@@ -2176,8 +2176,7 @@ void validateEntryPoint(EntryPoint* entryPoint, DiagnosticSink* sink)
         }
     }
 
-    bool needsNumThreads = stage == Stage::Compute || stage == Stage::Mesh ||
-                           stage == Stage::Amplification || stage == Stage::Node;
+    bool needsNumThreads = isThreadGroupStage(stage);
     if (needsNumThreads && !isThreadLaunchNode && !hasUncheckedNodeLaunchAttr &&
         !entryPointFuncDecl->findModifier<NumThreadsAttribute>())
     {
